@@ -16,6 +16,8 @@ services:
     container_name: catalogue
     networks:
       - roboshop
+    depends_on:
+      - mongodb
 
   frontend:
     build:
@@ -47,6 +49,9 @@ services:
     container_name: cart
     networks:
       - roboshop
+    depends_on:
+      - redis
+      - catalogue
 
   user:
     build:
@@ -56,6 +61,9 @@ services:
     container_name: user
     networks:
       - roboshop
+    depends_on:
+      - mongodb
+      - redis
 
   mysql:
     build:
@@ -74,6 +82,8 @@ services:
     container_name: shipping
     networks:
       - roboshop
+    depends_on:
+      - mysql
 
 
 networks:
