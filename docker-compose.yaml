@@ -27,6 +27,11 @@ services:
       - 80:80
     networks:
       - roboshop
+    depends_on:
+      - user
+      - cart
+      - catalogue 
+      - shipping
 
   redis:
     image: redis:7.0
