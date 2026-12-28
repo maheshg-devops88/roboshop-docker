@@ -27,11 +27,6 @@ services:
       - 80:80
     networks:
       - roboshop
-    depends_on:
-      - catalogue
-      - user
-      - cart 
-      - shipping
 
   redis:
     image: redis:7.0
@@ -78,4 +73,5 @@ services:
 
 networks:
     roboshop: 
+      name: roboshop
       driver: bridge
