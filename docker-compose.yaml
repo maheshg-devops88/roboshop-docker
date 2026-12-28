@@ -1,6 +1,7 @@
 services:
   mongodb:
     build:
-      dockerfile: mongodb
+      context: ./mongodb
+      dockerfile: Dockerfile
     image: mongodb:1.0.0
     container_name: mongodb
