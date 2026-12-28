@@ -23,6 +23,7 @@ services:
       - catalogue
       - user
       - cart 
+      - shipping
 
   redis:
     image: redis:7.0
@@ -39,7 +40,19 @@ services:
     build:
       context: ./cart
       dockerfile: Dockerfile
-    image: cart:1.0.0
-    container_name: cart
+    image: user:1.0.0
+    container_name: user
 
-  
+  mysql:
+    build:
+      context: ./mysql
+      dockerfile: Dockerfile 
+    image: mysql:1.0.0
+    container_name: mysql
+
+  shipping:
+    build:
+      context: ./shipping
+      dockerfile: Dockerfile
+    image: shipping:1.0.0
+    container_name: shipping
