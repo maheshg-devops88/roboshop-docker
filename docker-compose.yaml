@@ -5,3 +5,17 @@ services:
       dockerfile: Dockerfile
     image: mongodb:1.0.0
     container_name: mongodb
+  
+  catalogue: 
+    build:
+      context: ./catalogue
+      dockerfile: Dockerfile
+    image: catalogue:1.0.0 
+    container_name: catalogue 
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: frontend:1.0.0
+    container_name: frontend
