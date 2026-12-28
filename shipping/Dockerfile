@@ -1,4 +1,4 @@
-FROM maven:3.5.0-jdk-7-alpine
+FROM maven:3.5.0-jdk-8-alpine
 WORKDIR /app 
 COPY src /app/
 COPY pom.xml /app/
