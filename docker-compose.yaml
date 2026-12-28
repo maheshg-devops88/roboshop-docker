@@ -48,7 +48,7 @@ services:
 
   user:
     build:
-      context: ./cart
+      context: ./user
       dockerfile: Dockerfile
     image: user:1.0.0
     container_name: user
