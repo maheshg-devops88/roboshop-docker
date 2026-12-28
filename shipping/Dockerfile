@@ -6,4 +6,4 @@ RUN mvn clean package
 RUN mv target/shipping-1.0.jar shipping.jar
 ENV CART_ENDPOINT=cart:8080
 ENV DB_HOST=mysql
-CMD ["/bin/java", "-jar", "/app/shipping.jar"]
+CMD ["java", "-jar", "/app/shipping.jar"]
