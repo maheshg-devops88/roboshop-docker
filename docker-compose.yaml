@@ -19,3 +19,27 @@ services:
       dockerfile: Dockerfile
     image: frontend:1.0.0
     container_name: frontend
+    depends_on:
+      - catalogue
+      - user
+      - cart 
+
+  redis:
+    image: redis:7.0
+    container_name: redis
+
+  cart:
+    build:
+      context: ./cart
+      dockerfile: Dockerfile
+    image: cart:1.0.0
+    container_name: cart
+
+  user:
+    build:
+      context: ./cart
+      dockerfile: Dockerfile
+    image: cart:1.0.0
+    container_name: cart
+
+  
