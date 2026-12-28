@@ -74,6 +74,6 @@ services:
       - roboshop
 
 
-  networks:
+networks:
     roboshop: 
       driver: bridge
