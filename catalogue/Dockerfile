@@ -1,9 +1,15 @@
-#FROM node:20
-FROM node:20.20.2-alpine3.22
+FROM node:20.20.2-alpine3.22 as builder
 WORKDIR /app 
 COPY *.js . 
 COPY package.json .  
 RUN npm install 
+
+
+
+#FROM node:20
+FROM node:20.20.2-alpine3.22
+WORKDIR /app 
+COPY --from=builder /app /app
 ENV MONGO=true
 ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
 CMD [ "node", "server.js" ]
