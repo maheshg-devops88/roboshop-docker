@@ -7,6 +7,8 @@ services:
     container_name: mongodb
     networks:
       - roboshop
+    volumes:
+     - mongodb:/data/db 
   
   catalogue: 
     build:
@@ -41,6 +43,8 @@ services:
     container_name: redis
     networks:
       - roboshop
+    volumes:
+     - redis:/data
 
   cart:
     build:
@@ -74,6 +78,8 @@ services:
     container_name: mysql
     networks:
       - roboshop
+    volumes:
+     - mysql:/var/lib/mysql
 
   shipping:
     build:
@@ -116,8 +122,17 @@ services:
        RABBITMQ_DEFAULT_PASS: roboshop123
     networks:
       - roboshop
+    volumes:
+     - rabbitmq:/var/lib/rabbitmq 
 
 networks:
     roboshop: 
       name: roboshop
       driver: bridge
+
+volumes:
+  mongodb:
+  redis:
+  mysql:
+  rabbitmq:
+  
