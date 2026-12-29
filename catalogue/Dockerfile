@@ -12,4 +12,12 @@ WORKDIR /app
 COPY --from=builder /app /app
 ENV MONGO=true
 ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
-CMD [ "node", "server.js" ]
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop 
+RUN chown -R roboshop:roboshop /app
+USER roboshop
+ENTRYPOINT ["node"]
+CMD [ "server.js" ]
+
+
+
+
