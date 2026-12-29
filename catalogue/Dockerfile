@@ -1,4 +1,4 @@
-FROM node:20.20.2-alpine3.22 as builder
+FROM node:20.20.2-alpine3.22 AS builder
 WORKDIR /app 
 COPY *.js . 
 COPY package.json .  
